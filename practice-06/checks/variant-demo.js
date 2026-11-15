@@ -1,0 +1,11 @@
+import { createApiClient } from "../src/api-client.js";
+import { createTaskApi } from "../src/task-api.js";
+const api = createTaskApi(createApiClient({ baseUrl: "http://127.0.0.1:5505/api" }));
+await api.resetDemoData();
+const before = await api.getTasks({ priority: "high" });
+console.log("Вариант 3: начальные id", before.tasks.map((t) => t.id));
+await api.updateTask(4, { priority: "medium" });
+const after = await api.getTasks({ priority: "high" });
+console.log("После изменения приоритета задачи 4:", after.tasks.map((t) => t.id));
+console.log("Задача 4 исчезла:", !after.tasks.some((t) => t.id === 4));
+await api.resetDemoData();

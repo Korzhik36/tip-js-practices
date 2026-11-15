@@ -1,25 +1,21 @@
 "use strict";
 
-const totalTasks = 12;
-const completedTasks = 5;
+function getProgressSummary(totalTasks, completedTasks) {
+  if (
+    !Number.isInteger(totalTasks) ||
+    !Number.isInteger(completedTasks) ||
+    totalTasks < 0 ||
+    totalTasks > 1000 ||
+    completedTasks < 0 ||
+    completedTasks > totalTasks
+  ) {
+    return "Ошибка: некорректные данные";
+  }
 
-if (
-  !Number.isFinite(totalTasks) ||
-  !Number.isInteger(totalTasks) ||
-  !Number.isFinite(completedTasks) ||
-  !Number.isInteger(completedTasks)
-) {
-  console.log("Ошибка: количество задач должно быть целыми числами.");
-} else if (
-  totalTasks < 0 ||
-  totalTasks > 1000 ||
-  completedTasks < 0 ||
-  completedTasks > totalTasks
-) {
-  console.log("Ошибка: указано недопустимое количество задач.");
-} else if (totalTasks === 0 && completedTasks === 0) {
-  console.log("Задач пока нет");
-} else {
+  if (totalTasks === 0 && completedTasks === 0) {
+    return "Задач пока нет";
+  }
+
   const remainingTasks = totalTasks - completedTasks;
   const progress = (completedTasks / totalTasks) * 100;
 
@@ -33,9 +29,14 @@ if (
     status = "В работе";
   }
 
-  console.log(`Всего задач: ${totalTasks}`);
-  console.log(`Выполнено: ${completedTasks}`);
-  console.log(`Осталось: ${remainingTasks}`);
-  console.log(`Прогресс: ${progress.toFixed(1)}%`);
-  console.log(`Статус: ${status}`);
+  return `Осталось: ${remainingTasks}, прогресс: ${progress.toFixed(1)}%, статус: ${status}`;
 }
+
+console.log("Входные данные: (12, 5)");
+console.log(getProgressSummary(12, 5));
+
+console.log("Входные данные: (0, 0)");
+console.log(getProgressSummary(0, 0));
+
+console.log("Входные данные: (5, 6)");
+console.log(getProgressSummary(5, 6));
