@@ -1,0 +1,14 @@
+{
+  "name": "tip-js-practice-09-korzhikov",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:fallback": "node tools/native-server.mjs",
+    "test": "node --test checks/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
