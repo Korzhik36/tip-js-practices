@@ -1,0 +1,5 @@
+{
+  "name":"tip-practice-10-korzhikov","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"start":"node src/server.js","check:unit":"node --test checks/*.test.mjs","test":"npm run check:unit"},
+  "dependencies":{"express":"^5.1.0"},"engines":{"node":">=20"}
+}

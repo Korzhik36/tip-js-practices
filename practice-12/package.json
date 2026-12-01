@@ -1,0 +1,11 @@
+{
+  "name":"tip-practice-12-korzhikov","version":"1.0.0","private":true,"type":"module",
+  "scripts":{
+    "start":"node src/server.js",
+    "check:queries":"node --test checks/query-builders.test.mjs checks/store.test.mjs",
+    "check:api":"node --test checks/api.test.mjs",
+    "check:db":"node --test checks/database.test.mjs",
+    "test":"node --test checks/*.test.mjs"
+  },
+  "dependencies":{"express":"^5.1.0","pg":"^8.13.0"},"engines":{"node":">=20"}
+}
