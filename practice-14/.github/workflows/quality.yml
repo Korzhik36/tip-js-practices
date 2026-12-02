@@ -1,0 +1,40 @@
+name: Quality and Docker image
+on:
+  push:
+    paths: ['practice-14/**', '.github/workflows/**']
+  pull_request:
+    paths: ['practice-14/**', '.github/workflows/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: practice-14
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: tip_app
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: tip_tasks_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U tip_app -d tip_tasks_test"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://tip_app:ci_only_password@127.0.0.1:5432/tip_tasks_test
+      API_PORT: '5505'
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Quality gate
+        run: npm run quality
+      - name: Database and release checks
+        run: npm run db:prepare && npm run test:db && npm run release:files
+      - name: Build production image
+        run: docker build -t tip-js-pr14:ci .
